@@ -2,10 +2,9 @@
 name: report-generator
 description: Use when user needs to run tests and generate HTML reports with embedded CSS, JavaScript iterations, and variable placeholders for data binding. Handles entity relationships (1:N, N:N), manages user preferences per test slug, and executes/generates test scripts as needed.
 version: 1.0.0
-author: Hermes Agent
+author: Andrea Arrighini
 license: MIT
 metadata:
-  hermes:
     tags: [report, html, template, preferences, test]
     related_skills: [auto-test-generator, skill-creator]
 ---
@@ -56,7 +55,7 @@ Generated reports include:
 
 ## Preference Management
 
-The skill maintains `~/.hermes/report_preferences.json` with structure:
+The skill maintains `path/to/skills/report_preferences.json` with structure:
 ```json
 {
   "slug_name": {
@@ -107,7 +106,7 @@ Users can modify:
 "Run test for API response with users and their posts, slug 'blog_dashboard'"
 
 # Skill flow:
-1. Checks ~/.hermes/report_preferences.json for 'blog_dashboard'
+1. Checks /path/to/skill/report_preferences.json for 'blog_dashboard'
 2. Not found → asks for style preference (user chooses embedded CSS)
 3. Asks for complexity level (user chooses medium)
 4. Checks for existing test script for 'blog_dashboard' → not found
@@ -123,7 +122,7 @@ Users can modify:
 ## Files Created
 
 - `<slug>_report.html` - The generated HTML report
-- `~/.hermes/report_preferences.json` - Persistent user preferences
+- `/path/to/skill/report_preferences.json` - Persistent user preferences
 - `<slug>_test.sh` or `<slug>_test.py` - Generated test script (when needed)
 
 ## Verification
